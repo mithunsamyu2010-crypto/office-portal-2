@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sunshine Solution - Office Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Sidebar Navigation -->
+  <aside>
+    <div class="logo-container" onclick="openModal('modal-company-settings')" style="cursor: pointer;" title="Click to customize branding">
+      <div class="logo-icon" id="sidebar-logo-icon">SS</div>
+      <img id="sidebar-logo-img" style="display: none; width: 40px; height: 40px; border-radius: var(--radius-md); object-fit: cover;" src="" alt="logo">
+      <div class="logo-text">
+        <span id="sidebar-company-name">Sunshine Solution</span>
+        <span id="sidebar-company-subtitle" style="font-size: 11px; font-weight: 500; color: var(--accent-cyan); text-transform: uppercase; letter-spacing: 2px; -webkit-text-fill-color: initial;">Office Portal</span>
+      </div>
+    </div>
+    
+    <nav>
+      <a class="nav-item active" data-tab="dashboard">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zM14 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-4z" />
+        </svg>
+        Dashboard
+      </a>
+      <a class="nav-item" data-tab="products">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+        </svg>
+        Products & Sales
+      </a>
+      <a class="nav-item" data-tab="raw-materials">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+        </svg>
+        Raw Materials
+      </a>
+      <a class="nav-item" data-tab="deliveries">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
+        </svg>
+        Deliveries Tracker
+      </a>
+      <a class="nav-item" data-tab="payments">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        Pending Payments
+      </a>
+      <a class="nav-item" data-tab="tally">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2" />
+        </svg>
+        Tally Prime Sync
+      </a>
+    </nav>
+    
+    <div class="nav-footer">
+      &copy; 2026 Operations Portal<br>
+      Tally Integration Ready v1.1.0
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main>
+    <header>
+      <div>
+        <h1 id="page-title">Operations Dashboard</h1>
+        <p style="color: var(--text-secondary); margin-top: 4px; font-size: 14px;">
+          Welcome back to <span id="header-company-name" style="font-weight: 600; color: var(--accent-cyan);">Sunshine Solution</span> Portal. Configure operations parameters below.
+        </p>
+      </div>
+      <div class="user-badge" onclick="openModal('modal-company-settings')" style="cursor: pointer;" title="Customize settings">
+        <div class="avatar" id="header-avatar">SS</div>
+        <div style="text-align: left;">
+          <div style="font-size: 14px; font-weight: 600;">Office Administrator</div>
+          <div style="font-size: 11px; color: var(--text-muted);">Branding Settings</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== TAB: DASHBOARD ==================== -->
+    <div id="tab-dashboard" class="tab-content active">
+      <!-- Metrics Dashboard Grid -->
+      <div class="metrics-grid">
+        <div class="metric-card" style="--accent-cyan: #00f2fe;">
+          <div class="metric-icon-container">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 24px; height: 24px;">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+          </div>
+          <div class="metric-info">
+            <h3>Products Available</h3>
+            <div class="metric-value" id="metric-stock-count">0</div>
+            <div class="metric-trend up">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+              </svg>
+              <span>Fully Tracked</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="metric-card" style="--accent-cyan: #10b981;">
+          <div class="metric-icon-container" style="color: var(--status-success);">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 24px; height: 24px;">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div class="metric-info">
+            <h3>Sales Completed</h3>
+            <div class="metric-value" id="metric-sales-count">0</div>
+            <div class="metric-trend up">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+              </svg>
+              <span>Sales Recorded</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="metric-card" style="--accent-cyan: #8b5cf6;">
+          <div class="metric-icon-container" style="color: var(--accent-purple);">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 24px; height: 24px;">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <div class="metric-info">
+            <h3>Active Deliveries</h3>
+            <div class="metric-value" id="metric-deliveries-count">0</div>
+            <div class="metric-trend up">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+              </svg>
+              <span>Dispatched units</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="metric-card" style="--accent-cyan: #ef4444;">
+          <div class="metric-icon-container" style="color: #f87171;">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 24px; height: 24px;">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div class="metric-info">
+            <h3>Pending Payments</h3>
+            <div class="metric-value" id="metric-payments-sum">₹0</div>
+            <div class="metric-trend down">
+              <span>Outstanding Receivable</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Operations and Low Stock list -->
+      <div class="dashboard-row">
+        <!-- Stock / Sale Logs -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px; color: var(--accent-cyan);">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+              </svg>
+              Recent Activity Ledger
+            </h2>
+            <div style="font-size: 12px; color: var(--text-muted);">Realtime operations logs</div>
+          </div>
+          
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Activity Type</th>
+                  <th>Description / Details</th>
+                  <th>Party Involved</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-activity-ledger">
+                <!-- Injected dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Quick actions and alerts -->
+        <div style="display: flex; flex-direction: column; gap: 24px;">
+          <!-- Quick action controls -->
+          <div class="card">
+            <h2 class="card-title mb-6">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px; color: var(--accent-cyan);">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+              </svg>
+              Quick Action Hub
+            </h2>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <button class="btn btn-primary" onclick="openModal('modal-log-sale')">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Log A Product Sale
+              </button>
+              <button class="btn btn-secondary" onclick="openModal('modal-log-delivery')">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                Dispatch A Delivery
+              </button>
+              <button class="btn btn-secondary" onclick="openModal('modal-add-payment')">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                Record Pending Invoice
+              </button>
+            </div>
+          </div>
+
+          <!-- Inventory Alerts -->
+          <div class="card">
+            <h2 class="card-title mb-6">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px; color: var(--status-danger);">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+              Critical Stock Alerts
+            </h2>
+            <div style="display: flex; flex-direction: column; gap: 12px;" id="dashboard-stock-alerts">
+              <!-- Dynamically populated low stock alerts -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ==================== TAB: PRODUCTS & SALES ==================== -->
+    <div id="tab-products" class="tab-content">
+      <div class="flex-between mb-6">
+        <div style="position: relative; width: 300px;">
+          <input type="text" class="form-control" id="search-products" placeholder="Search product line..." oninput="renderProducts()">
+        </div>
+        <button class="btn btn-primary" onclick="openModal('modal-add-product')">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          Add Product Item
+        </button>
+      </div>
+
+      <div class="products-grid" id="products-container">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+
+
+    <!-- ==================== TAB: RAW MATERIALS ==================== -->
+    <div id="tab-raw-materials" class="tab-content">
+      <div class="flex-between mb-6">
+        <div style="position: relative; width: 300px;">
+          <input type="text" class="form-control" id="search-materials" placeholder="Search raw materials..." oninput="renderRawMaterials()">
+        </div>
+        <button class="btn btn-primary" onclick="openModal('modal-add-material')">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          Add Raw Material
+        </button>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Material Name</th>
+              <th>Current Stock</th>
+              <th>Unit</th>
+              <th>Last Purchase Date</th>
+              <th class="text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="materials-container">
+            <!-- Rendered dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+
+    <!-- ==================== TAB: DELIVERIES ==================== -->
+    <div id="tab-deliveries" class="tab-content">
+      <div class="flex-between mb-6">
+        <div style="position: relative; width: 300px;">
+          <input type="text" class="form-control" id="search-deliveries" placeholder="Search deliveries..." oninput="renderDeliveries()">
+        </div>
+        <button class="btn btn-primary" onclick="openModal('modal-log-delivery')">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          Record New Delivery
+        </button>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Delivery Date</th>
+              <th>Product Name</th>
+              <th>Destination / Place</th>
+              <th>Quantity Dispatched</th>
+              <th>Delivery Status</th>
+              <th class="text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="deliveries-container">
+            <!-- Rendered dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+
+    <!-- ==================== TAB: PAYMENTS ==================== -->
+    <div id="tab-payments" class="tab-content">
+      <div class="flex-between mb-6">
+        <div style="position: relative; width: 300px;">
+          <input type="text" class="form-control" id="search-payments" placeholder="Search invoices..." oninput="renderPayments()">
+        </div>
+        <button class="btn btn-primary" onclick="openModal('modal-add-payment')">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          Record Pending Payment
+        </button>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Client / Buyer Name</th>
+              <th>Description / Product</th>
+              <th>Invoice Amount</th>
+              <th>Due Date</th>
+              <th>Status</th>
+              <th class="text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="payments-container">
+            <!-- Rendered dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ==================== TAB: TALLY PRIME INTEGRATION ==================== -->
+    <div id="tab-tally" class="tab-content">
+      <div class="card mb-6">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 24px; height: 24px; color: var(--accent-cyan);">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2" />
+            </svg>
+            Tally Prime XML Export Gateway
+          </h2>
+          <span class="badge badge-info">Accounting Integration Ready</span>
+        </div>
+        <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 24px;">
+          Synchronize your office transactions with **Tally Prime**. Export your sales vouchers and raw material purchase vouchers as standardized **Tally XML** documents, which can be directly imported into Tally without manual entry.
+        </p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+          <div style="background: rgba(255,255,255,0.02); padding: 20px; border: 1px solid var(--border-glass); border-radius: var(--radius-md);">
+            <h3 style="font-size: 16px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+              <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--status-success);"></span>
+              Sales Vouchers Export
+            </h3>
+            <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 16px;">
+              Generates Sales Vouchers XML matching your products sales log for client billing records.
+            </p>
+            <button class="btn btn-primary" onclick="exportSalesToTallyXML()">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px;">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              Download Sales XML
+            </button>
+          </div>
+
+          <div style="background: rgba(255,255,255,0.02); padding: 20px; border: 1px solid var(--border-glass); border-radius: var(--radius-md);">
+            <h3 style="font-size: 16px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+              <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--accent-cyan);"></span>
+              Purchase Vouchers Export
+            </h3>
+            <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 16px;">
+              Generates Procurement Vouchers XML matching your raw material purchase events.
+            </p>
+            <button class="btn btn-primary" onclick="exportPurchasesToTallyXML()">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px;">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              Download Purchase XML
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tally Guide card -->
+      <div class="card">
+        <h2 class="card-title mb-6">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px; color: var(--accent-cyan);">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          Step-by-step Tally Prime Import Instructions
+        </h2>
+        <div style="display: flex; flex-direction: column; gap: 16px; font-size: 14px; line-height: 1.6;">
+          <div style="display: flex; gap: 14px; align-items: flex-start;">
+            <div style="background: rgba(0, 242, 254, 0.1); color: var(--accent-cyan); width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0;">1</div>
+            <div>
+              <strong>Export Vouchers from Portal:</strong> Click the download buttons above to fetch the XML files for either Sales or Purchase transactions.
+            </div>
+          </div>
+          <div style="display: flex; gap: 14px; align-items: flex-start;">
+            <div style="background: rgba(0, 242, 254, 0.1); color: var(--accent-cyan); width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0;">2</div>
+            <div>
+              <strong>Open Tally Prime:</strong> Start your Tally Prime application and choose the correct company node. Ensure ledgers matching your Client names and Product lines exist (or Tally will auto-create them if master config is set).
+            </div>
+          </div>
+          <div style="display: flex; gap: 14px; align-items: flex-start;">
+            <div style="background: rgba(0, 242, 254, 0.1); color: var(--accent-cyan); width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0;">3</div>
+            <div>
+              <strong>Import Menu:</strong> Go to the top menu bar, click <strong>Import</strong> (Alt + O) and select <strong>Transactions</strong>.
+            </div>
+          </div>
+          <div style="display: flex; gap: 14px; align-items: flex-start;">
+            <div style="background: rgba(0, 242, 254, 0.1); color: var(--accent-cyan); width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0;">4</div>
+            <div>
+              <strong>Select File:</strong> Provide the file format as XML, specify the local filepath to the downloaded XML voucher, and click import.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- MODAL: ADD PRODUCT -->
+  <div class="modal-overlay" id="modal-add-product">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('modal-add-product')">&times;</button>
+      <h3 class="modal-title">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 22px; height: 22px; color: var(--accent-cyan);">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+        </svg>
+        Create New Product Item
+      </h3>
+      <form id="form-add-product" onsubmit="handleProductAdd(event)">
+        <div class="form-group">
+          <label for="p-name">Product Title</label>
+          <input type="text" id="p-name" class="form-control" placeholder="e.g. Acid Disinfectant Liquid" required>
+        </div>
+        <div class="form-group">
+          <label for="p-desc">Product Technical Description</label>
+          <textarea id="p-desc" class="form-control" rows="3" placeholder="Describe the chemical specification, target machines or instructions..." required></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="p-stock">Opening Inventory</label>
+            <input type="number" id="p-stock" class="form-control" min="0" value="0" required>
+          </div>
+          <div class="form-group">
+            <label for="p-min-stock">Restock Threshold (Min limit)</label>
+            <input type="number" id="p-min-stock" class="form-control" min="0" value="20" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Product Display Image</label>
+          <div class="file-upload-wrapper">
+            <input type="file" id="p-image-input" accept="image/*" onchange="previewImage(event, 'p-image-preview')">
+            <div class="file-upload-text">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span>Click to select custom product image. If skipped, default placeholder will be applied.</span>
+            </div>
+          </div>
+          <img id="p-image-preview" class="preview-thumb" style="display: none;" src="" alt="preview">
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-add-product')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT PRODUCT -->
+  <div class="modal-overlay" id="modal-edit-product">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('modal-edit-product')">&times;</button>
+      <h3 class="modal-title">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 22px; height: 22px; color: var(--accent-cyan);">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+        </svg>
+        Edit Product Details
+      </h3>
+      <form id="form-edit-product" onsubmit="handleProductEditSubmit(event)">
+        <input type="hidden" id="edit-p-id">
+        <div class="form-group">
+          <label for="edit-p-name">Product Title</label>
+          <input type="text" id="edit-p-name" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label for="edit-p-desc">Product Technical Description</label>
+          <textarea id="edit-p-desc" class="form-control" rows="3" required></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-p-stock">Current Stock Quantity</label>
+            <input type="number" id="edit-p-stock" class="form-control" min="0" required>
+          </div>
+          <div class="form-group">
+            <label for="edit-p-min-stock">Restock Threshold (Min limit)</label>
+            <input type="number" id="edit-p-min-stock" class="form-control" min="0" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Product Display Image</label>
+          <div class="file-upload-wrapper">
+            <input type="file" id="edit-p-image-input" accept="image/*" onchange="previewImage(event, 'edit-p-image-preview')">
+            <div class="file-upload-text">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span>Click to replace or upload a new image.</span>
+            </div>
+          </div>
+          <img id="edit-p-image-preview" class="preview-thumb" src="" alt="preview">
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-edit-product')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Update Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: LOG SALE -->
+  <div class="modal-overlay" id="modal-log-sale">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('modal-log-sale')">&times;</button>
+      <h3 class="modal-title">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 22px; height: 22px; color: var(--status-success);">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 11l3-3m0 0l3 3m-3-3v8m0-13a9 9 0 110 18 9 9 0 010-18z" />
+        </svg>
+        Register Product Outflow (Sale)
+      </h3>
+      <form id="form-log-sale" onsubmit="handleSaleLog(event)">
+        <input type="hidden" id="sale-product-id" value="">
+        <div class="form-group">
+          <label for="sale-product-select">Select Product</label>
+          <select id="sale-product-select" class="form-control" onchange="document.getElementById('sale-product-id').value = this.value" required>
+            <!-- Injected dynamically -->
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="sale-qty">Quantity Dispatched</label>
+            <input type="number" id="sale-qty" class="form-control" min="1" value="1" required>
+          </div>
+          <div class="form-group">
+            <label for="sale-date">Sale Transaction Date</label>
+            <input type="date" id="sale-date" class="form-control" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="sale-buyer">Buyer / Client Name</label>
+          <input type="text" id="sale-buyer" class="form-control" placeholder="e.g. Apex Renal Clinic, City Hospital" required>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-log-sale')">Cancel</button>
+          <button type="submit" class="btn btn-primary" style="background: linear-gradient(135deg, var(--status-success), #059669); box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);">Record Sale Outflow</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD RAW MATERIAL -->
+  <div class="modal-overlay" id="modal-add-material">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('modal-add-material')">&times;</button>
+      <h3 class="modal-title">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 22px; height: 22px; color: var(--accent-cyan);">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+        </svg>
+        Add New Raw Material
+      </h3>
+      <form id="form-add-material" onsubmit="handleMaterialAdd(event)">
+        <div class="form-group">
+          <label for="m-name">Material Item Name</label>
+          <input type="text" id="m-name" class="form-control" placeholder="e.g. Sodium Bicarbonate (USP Grade)" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="m-stock">Opening Inventory</label>
+            <input type="number" id="m-stock" class="form-control" min="0" value="0" required>
+          </div>
+          <div class="form-group">
+            <label for="m-unit">Unit of Measure</label>
+            <select id="m-unit" class="form-control" required>
+              <option value="kg">Kilograms (kg)</option>
+              <option value="Litres">Litres (L)</option>
+              <option value="Tons">Tons</option>
+              <option value="Units">Units / Cartons</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" id="m-init-proc-fields">
+          <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase;">Procurement details (if Opening Inventory > 0):</p>
+          <div class="form-group">
+            <label for="m-supplier">Vendor / Supplier</label>
+            <input type="text" id="m-supplier" class="form-control" placeholder="Supplier Corporation Ltd.">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="m-date">Purchase Date</label>
+              <input type="date" id="m-date" class="form-control">
+            </div>
+            <div class="form-group">
+              <label for="m-price">Total Price Paid (₹)</label>
+              <input type="number" id="m-price" class="form-control" min="0" placeholder="e.g. 45000">
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-add-material')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Material</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT RAW MATERIAL -->
+  <div class="modal-overlay" id="modal-edit-material">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('modal-edit-material')">&times;</button>
+      <h3 class="modal-title">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 22px; height: 22px; color: var(--accent-cyan);">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+        </svg>
+        Edit Raw Material Details
+      </h3>
+      <form id="form-edit-material" onsubmit="handleMaterialEditSubmit(event)">
+        <input type="hidden" id="edit-m-id">
+        <div class="form-group">
+          <label for="edit-m-name">Material Item Name</label>
+          <input type="text" id="edit-m-name" class="form-control" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-m-stock">Current Stock level</label>
+            <input type="number" id="edit-m-stock" class="form-control" min="0" required>
+          </div>
+          <div class="form-group">
+            <label for="edit-m-unit">Unit of Measure</label>
+            <select id="edit-m-unit" class="form-control" required>
+              <option value="kg">Kilograms (kg)</option>
+              <option value="Litres">Litres (L)</option>
+              <option value="Tons">Tons</option>
+              <option value="Units">Units / Cartons</option>
+            </select>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-edit-material')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Update Material</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD RAW MATERIAL PURCHASE HISTORY -->
+  <div class="modal-overlay" id="modal-add-purchase">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('modal-add-purchase')">&times;</button>
+      <h3 class="modal-title">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 22px; height: 22px; color: var(--accent-cyan);">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        Record Supply Procurement
+      </h3>
+      <form id="form-add-purchase" onsubmit="handleProcurementLog(event)">
+        <input type="hidden" id="procure-material-id" value="">
+        <div class="form-group">
+          <label for="procure-qty">Quantity Procured</label>
+          <input type="number" id="procure-qty" class="form-control" min="1" value="50" required>
+        </div>
+        <div class="form-group">
+          <label for="procure-supplier">Vendor / Supplier</label>
+          <input type="text" id="procure-supplier" class="form-control" placeholder="Chemicals Supplier Ltd." required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="procure-date">Procurement Date</label>
+            <input type="date" id="procure-date" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="procure-price">Price Paid (₹)</label>
+            <input type="number" id="procure-price" class="form-control" min="0" placeholder="e.g. 15000" required>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-add-purchase')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Procurement</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: VIEW PURCHASE HISTORY & LOGS FOR RAW MATERIAL -->
+  <div class="modal-overlay" id="modal-view-history">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('modal-view-history')">&times;</button>
+      <h3 class="modal-title">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 22px; height: 22px; color: var(--accent-cyan);">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        Procurement & Purchase Ledger
+      </h3>
+      <div style="font-size: 14px; margin-bottom: 20px; color: var(--text-secondary);" id="history-material-title">Material Name</div>
+      
+      <div class="history-timeline" id="history-logs-container">
+        <!-- Rendered dynamically -->
+      </div>
+      
+      <div style="display: flex; justify-content: space-between; gap: 12px; margin-top: 24px;">
+        <button class="btn btn-primary" id="btn-add-procure-from-history">Record Procurement</button>
+        <button class="btn btn-secondary" onclick="closeModal('modal-view-history')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RECORD NEW DELIVERY -->
+  <div class="modal-overlay" id="modal-log-delivery">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('modal-log-delivery')">&times;</button>
+      <h3 class="modal-title">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 22px; height: 22px; color: var(--accent-cyan);">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+        Record Product Delivery
+      </h3>
+      <form id="form-log-delivery" onsubmit="handleDeliveryLog(event)">
+        <div class="form-group">
+          <label for="del-product-select">Select Product</label>
+          <select id="del-product-select" class="form-control" required>
+            <!-- Injected dynamically -->
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="del-qty">Quantity Delivered</label>
+            <input type="number" id="del-qty" class="form-control" min="1" value="1" required>
+          </div>
+          <div class="form-group">
+            <label for="del-date">Delivery Date</label>
+            <input type="date" id="del-date" class="form-control" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="del-place">Destination Address / Place</label>
+          <input type="text" id="del-place" class="form-control" placeholder="e.g. St. John's Nephrology Department, Ward B" required>
+        </div>
+        <div class="form-group">
+          <label for="del-status">Delivery Status</label>
+          <select id="del-status" class="form-control" required>
+            <option value="Delivered">Delivered (Completed)</option>
+            <option value="Shipped">Shipped (In Transit)</option>
+            <option value="Pending">Pending / Scheduled</option>
+          </select>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-log-delivery')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Log Delivery</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT DELIVERY -->
+  <div class="modal-overlay" id="modal-edit-delivery">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('modal-edit-delivery')">&times;</button>
+      <h3 class="modal-title">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 22px; height: 22px; color: var(--accent-cyan);">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+        </svg>
+        Edit Delivery Record
+      </h3>
+      <form id="form-edit-delivery" onsubmit="handleDeliveryEditSubmit(event)">
+        <input type="hidden" id="edit-del-id">
+        <div class="form-group">
+          <label for="edit-del-product">Product Name</label>
+          <input type="text" id="edit-del-product" class="form-control" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-del-qty">Quantity Dispatched</label>
+            <input type="number" id="edit-del-qty" class="form-control" min="1" required>
+          </div>
+          <div class="form-group">
+            <label for="edit-del-date">Delivery Date</label>
+            <input type="date" id="edit-del-date" class="form-control" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="edit-del-place">Destination Address / Place</label>
+          <input type="text" id="edit-del-place" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label for="edit-del-status">Delivery Status</label>
+          <select id="edit-del-status" class="form-control" required>
+            <option value="Delivered">Delivered (Completed)</option>
+            <option value="Shipped">Shipped (In Transit)</option>
+            <option value="Pending">Pending / Scheduled</option>
+          </select>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-edit-delivery')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Update Delivery</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD PENDING PAYMENT -->
+  <div class="modal-overlay" id="modal-add-payment">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('modal-add-payment')">&times;</button>
+      <h3 class="modal-title">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 22px; height: 22px; color: var(--accent-cyan);">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        Record Unpaid Pending Invoice
+      </h3>
+      <form id="form-add-payment" onsubmit="handlePaymentAdd(event)">
+        <div class="form-group">
+          <label for="pay-buyer">Client / Buyer Name</label>
+          <input type="text" id="pay-buyer" class="form-control" placeholder="e.g. Metro Dialysis Centre" required>
+        </div>
+        <div class="form-group">
+          <label for="pay-desc">Product / Delivery Description</label>
+          <input type="text" id="pay-desc" class="form-control" placeholder="e.g. 50 Cartridges, Bicarbonate powder lot" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pay-amount">Outstanding Amount (₹)</label>
+            <input type="number" id="pay-amount" class="form-control" min="1" placeholder="e.g. 24000" required>
+          </div>
+          <div class="form-group">
+            <label for="pay-due">Due Date</label>
+            <input type="date" id="pay-due" class="form-control" required>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-add-payment')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Invoice</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT PENDING PAYMENT -->
+  <div class="modal-overlay" id="modal-edit-payment">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('modal-edit-payment')">&times;</button>
+      <h3 class="modal-title">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 22px; height: 22px; color: var(--accent-cyan);">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+        </svg>
+        Edit Pending Payment Invoice
+      </h3>
+      <form id="form-edit-payment" onsubmit="handlePaymentEditSubmit(event)">
+        <input type="hidden" id="edit-pay-id">
+        <div class="form-group">
+          <label for="edit-pay-buyer">Client / Buyer Name</label>
+          <input type="text" id="edit-pay-buyer" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label for="edit-pay-desc">Product / Delivery Description</label>
+          <input type="text" id="edit-pay-desc" class="form-control" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-pay-amount">Outstanding Amount (₹)</label>
+            <input type="number" id="edit-pay-amount" class="form-control" min="1" required>
+          </div>
+          <div class="form-group">
+            <label for="edit-pay-due">Due Date</label>
+            <input type="date" id="edit-pay-due" class="form-control" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="edit-pay-status">Invoice Status</label>
+          <select id="edit-pay-status" class="form-control" required>
+            <option value="Pending">Pending / Unpaid</option>
+            <option value="Paid">Paid / Settled</option>
+          </select>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-edit-payment')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Update Invoice</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: COMPANY SETTINGS -->
+  <div class="modal-overlay" id="modal-company-settings">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('modal-company-settings')">&times;</button>
+      <h3 class="modal-title">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 22px; height: 22px; color: var(--accent-cyan);">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        Branding & System Settings
+      </h3>
+      <form id="form-company-settings" onsubmit="handleCompanySettingsSave(event)">
+        <div class="form-group">
+          <label for="c-name">Company Name</label>
+          <input type="text" id="c-name" class="form-control" placeholder="e.g. RenalCare Corp" required>
+        </div>
+        <div class="form-group">
+          <label for="c-subtitle">Sub-heading / Slogan</label>
+          <input type="text" id="c-subtitle" class="form-control" placeholder="e.g. Operations Hub" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="c-logo-text">Logo Initial (1-2 chars)</label>
+            <input type="text" id="c-logo-text" class="form-control" maxlength="2" placeholder="e.g. RC">
+          </div>
+          <div class="form-group">
+            <label for="c-theme">Theme Highlight</label>
+            <select id="c-theme" class="form-control" onchange="applyCustomTheme(this.value)">
+              <option value="cyan">Teal Cyan (Surgical)</option>
+              <option value="emerald">Emerald Green (Fresh)</option>
+              <option value="purple">Royal Purple (Premium)</option>
+              <option value="amber">Gold Amber (Classic)</option>
+              <option value="rose">Rose Red (Vibrant)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Custom Brand Logo Image</label>
+          <div class="file-upload-wrapper">
+            <input type="file" id="c-logo-file" accept="image/*" onchange="previewCompanyLogo(event)">
+            <div class="file-upload-text">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span>Click to upload custom logo file (Replaces logo initials)</span>
+            </div>
+          </div>
+          <img id="c-logo-preview" class="preview-thumb" style="display: none; border-radius: var(--radius-sm);" src="" alt="logo-preview">
+        </div>
+        
+        <div style="padding: 12px; background: rgba(239, 68, 68, 0.05); border: 1px dashed rgba(239, 68, 68, 0.2); border-radius: var(--radius-md); font-size: 12px; color: #fca5a5; margin-bottom: 20px;">
+          <strong>Reset System Data:</strong> Click below to clear all custom entries and restore clean zero-based quantities.
+          <button type="button" class="btn btn-danger btn-secondary" style="width: 100%; margin-top: 8px; padding: 6px;" onclick="resetSystemData()">Reset to Clean State</button>
+        </div>
+        
+        <div style="display: flex; justify-content: flex-end; gap: 12px;">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-company-settings')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Brand settings</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
